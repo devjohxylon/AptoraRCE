@@ -1,0 +1,19 @@
+{
+  "name": "rustforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RustForge — Discord bot + web dashboard for Rust Console Edition server admins",
+  "scripts": {
+    "dev:web": "pnpm --filter @rustforge/web dev",
+    "dev:bot": "pnpm --filter @rustforge/bot dev",
+    "build": "pnpm --filter @rustforge/shared build && pnpm --filter @rustforge/web build",
+    "build:web": "pnpm --filter @rustforge/shared build && pnpm --filter @rustforge/web build",
+    "build:bot": "pnpm --filter @rustforge/shared build && pnpm --filter @rustforge/bot build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm --filter @rustforge/web lint"
+  },
+  "packageManager": "pnpm@10.33.3",
+  "engines": {
+    "node": ">=20"
+  }
+}
