@@ -33,3 +33,7 @@ supabase/.temp
 # misc
 coverage/
 .turbo
+
+# local test artifacts
+.screenshots/
+packages/shared/smoke.ts

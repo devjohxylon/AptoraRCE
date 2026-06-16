@@ -40,6 +40,17 @@ rustforge/
 
 ## 🚀 Quick start
 
+### One-click (easiest)
+
+You only need **Node.js 20+** ([nodejs.org](https://nodejs.org)). The launcher handles pnpm + install + start, and opens your browser.
+
+- **Windows:** double-click **`run.bat`**
+- **macOS / Linux:** run `./run.sh` (first time: `chmod +x run.sh`)
+
+When it prints **"Ready"**, visit **http://localhost:3000**. Runs in demo mode — no keys needed.
+
+### Manual
+
 Prerequisites: **Node 20+** and **pnpm 10+**.
 
 ```bash
