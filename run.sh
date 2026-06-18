@@ -13,18 +13,17 @@ if ! command -v node >/dev/null 2>&1; then
 fi
 echo "[ok] Node.js found: $(node -v)"
 
-if ! command -v pnpm >/dev/null 2>&1; then
-  echo "[..] Setting up pnpm..."
-  corepack enable >/dev/null 2>&1 || true
-  corepack prepare pnpm@10.33.3 --activate >/dev/null 2>&1 || npm install -g pnpm
+if [ ! -f package.json ]; then
+  echo "[!] No package.json here - you extracted the wrong ZIP. Download:"
+  echo "    https://github.com/devjohxylon/AptoraRCE/archive/refs/heads/cursor/build-rustforge-saas-6e3c.zip"
+  exit 1
 fi
-echo "[ok] pnpm ready: $(pnpm -v)"
 
-echo "[..] Installing dependencies..."
-pnpm install
+echo "[..] Installing dependencies via npx pnpm..."
+npx -y pnpm@10.33.3 install
 
 echo "=============================================="
 echo "  Starting RustForge at http://localhost:3000"
 echo "  Keep this window open. Press Ctrl+C to stop."
 echo "=============================================="
-pnpm dev:web
+npx -y pnpm@10.33.3 dev:web
